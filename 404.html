@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Courses Alimentaires</title>
+<meta name="robots" content="noindex, nofollow">
+<style id="kiana-404-daynight">
+  *{box-sizing:border-box}
+  html{background:#05070f;color-scheme:dark}
+  html:has(body.day){background:#eef4fa;color-scheme:light}
+  body{margin:0;min-height:100vh;min-height:100svh;padding:24px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;text-align:center;
+    font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+  body.night{color:#c3d2ea;background:
+    radial-gradient(ellipse 70% 45% at 18% 0%,rgba(56,189,248,.24),transparent 62%),
+    radial-gradient(ellipse 60% 42% at 88% 12%,rgba(167,139,250,.22),transparent 62%),
+    linear-gradient(165deg,#070b16 0%,#0a0f1d 52%,#05070f 100%)}
+  body.day{color:#334155;background:
+    radial-gradient(ellipse 70% 45% at 18% 0%,rgba(56,189,248,.22),transparent 62%),
+    radial-gradient(ellipse 60% 42% at 88% 12%,rgba(167,139,250,.20),transparent 62%),
+    linear-gradient(165deg,#f5fafe 0%,#eaf3fa 52%,#eef0fb 100%)}
+  .code{font-size:clamp(3.2rem,12vw,5.5rem);font-weight:800;line-height:1;margin:0;
+    background:linear-gradient(92deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  body.day .code{background:linear-gradient(92deg,#0284c7,#7c3aed);-webkit-background-clip:text;background-clip:text}
+  h1{margin:0;font-size:clamp(1.3rem,4vw,1.8rem)}
+  body.night h1{color:#f0f6ff} body.day h1{color:#0f2a52}
+  p{margin:0;max-width:34rem}
+  .home{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:13px 26px;min-height:52px;
+    border-radius:999px;font-weight:700;color:#fff;text-decoration:none;
+    background:linear-gradient(135deg,#0284c7,#7c3aed);box-shadow:0 10px 30px rgba(56,189,248,.32);
+    transition:transform .18s ease,filter .18s ease}
+  .home:hover{transform:translateY(-2px);filter:brightness(1.1)}
+  .home:focus-visible,#themeToggle:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
+  #themeToggle{position:fixed;top:16px;right:16px;cursor:pointer;font:inherit;font-size:15px;font-weight:700;
+    padding:9px 16px;min-height:44px;border-radius:999px;border:1px solid rgba(140,190,255,.45);
+    background:rgba(13,22,40,.55);color:#dbe7fb;backdrop-filter:blur(10px)}
+  body.day #themeToggle{background:rgba(255,255,255,.85);color:#0f2a52;border-color:rgba(15,42,82,.25)}
+  @media (prefers-reduced-motion:reduce){.home{transition:none}}
+</style>
+</head>
+<body class="night">
+<button id="themeToggle" type="button" aria-label="Basculer jour / nuit">☀️ Jour</button>
+<p class="code">404</p>
+<h1>Page introuvable</h1>
+<p>Cette page n'existe pas ou a été déplacée. Retourne à l'accueil pour retrouver les listes de courses.</p>
+<a class="home" href="/Course-alimentaires/">🏠 Retour à l'accueil</a>
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle');
+  function apply(t, save) {
+    document.body.classList.toggle('day', t === 'day');
+    document.body.classList.toggle('night', t === 'night');
+    btn.textContent = t === 'day' ? '🌙 Nuit' : '☀️ Jour';
+    if (save) { try { localStorage.setItem('courses-theme', t); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('courses-theme'); } catch (e) {}
+  if (saved !== 'day' && saved !== 'night') {
+    saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'day' : 'night';
+  }
+  apply(saved, false);
+  btn.addEventListener('click', function () {
+    apply(document.body.classList.contains('day') ? 'night' : 'day', true);
+  });
+})();
+</script>
+</body>
+</html>

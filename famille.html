@@ -328,10 +328,84 @@
 }
 </style>
 
+<style id="kiana-daynight-2026">
+/* Jour clair restauré (clair bleu/violet d'origine) · nuit ciel/violet #05070f conservée.
+   Écran uniquement, impression inchangée. */
+@media screen{
+  html:has(body.day){background:#eef1f6;color-scheme:light}
+  html:has(body.night){background:#05070f;color-scheme:dark}
+  body.day{
+    --c-ink:#0f172a;--c-body:#334155;--c-muted:#5b6b82;--c-meta:#475569;--c-h2:#1d4ed8;
+    --line:#e2e8f0;--line-strong:#cbd5e1;--track-bg:#eff3f8;--track-border:#dbe4ef;
+    --badge-bg:rgba(37,99,235,.10);--toc-active:linear-gradient(135deg,#2563eb,#7c3aed);
+    --text-glow:none;--progress-grad:linear-gradient(90deg,#0284c7,#38bdf8,#7c3aed,#a78bfa);
+    --card-border:rgba(15,23,42,.12);--border-strong:rgba(15,23,42,.35);
+    --btn-bg:rgba(255,255,255,.72);--btn-hover:#ffffff;--btn-ink:#0f172a;
+    --btn-border:rgba(15,23,42,.25);--row-even:rgba(15,23,42,.035);
+    --row-hover:rgba(37,99,235,.08);
+    --shadow-md:0 8px 32px rgba(15,23,42,.14);
+    --halo:0 0 0 1px rgba(255,255,255,.9),0 14px 44px rgba(37,99,235,.18);
+    --spot:rgba(167,139,250,.14);--ink:#0f172a;--muted:#5b6b82;
+    --bg-base:#eef1f6;
+    --bg-image:radial-gradient(ellipse 80% 60% at 15% 8%,rgba(124,58,237,.12),transparent 62%),
+      radial-gradient(ellipse 70% 55% at 88% 18%,rgba(56,189,248,.16),transparent 62%),
+      radial-gradient(ellipse 85% 70% at 82% 92%,rgba(13,148,136,.12),transparent 62%),
+      linear-gradient(160deg,#f5f8fd 0%,#e9eef6 55%,#e7f0ed 100%);
+    --surface:rgba(255,255,255,.88);--surface-kpi:rgba(255,255,255,.82);
+    --topbar-bg:rgba(245,248,253,.82);--topbar-border:rgba(15,23,42,.10);color:var(--ink);
+  }
+  body.day ::selection{background:rgba(56,189,248,.35);color:#0f172a}
+  body.day a{color:#1d4ed8}
+  body.day .orbs{display:none}
+  body.day .lang-btn{color:var(--btn-ink);background:var(--btn-bg);border-color:var(--btn-border)}
+  body.day .lang-btn.active{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+  body.day .lang-btn.pdf{color:#b91c1c;border-color:rgba(220,38,38,.45)}
+  body.day .card .lang-btn,body.day .sheet .lang-btn,body.day .share-box .lang-btn{
+    color:#1e3a5f;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.3)}
+  body.day .card .lang-btn:hover{background:rgba(37,99,235,.14)}
+  body.day .card,body.day .kpi,body.day .vitrine,body.day .toc,body.day .sheet,body.day .share-box{
+    background:linear-gradient(165deg,rgba(255,255,255,.75),rgba(255,255,255,.35) 55%),var(--surface);
+    box-shadow:var(--shadow-md),inset 0 1px 0 rgba(255,255,255,.9)}
+  body.day .kpi{background:linear-gradient(165deg,rgba(255,255,255,.8),rgba(255,255,255,.4) 55%),var(--surface-kpi)}
+  body.day .card h1,body.day .sheet h2{background:linear-gradient(92deg,#0f2a52,#0284c7 55%,#7c3aed);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  body.day .card h2{color:#1d4ed8}
+  body.day .viz{background:linear-gradient(160deg,rgba(56,189,248,.10),rgba(167,139,250,.08)),var(--surface)}
+  body.day .viz h2{background:linear-gradient(90deg,#0284c7,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  body.day .kpi .value{background:linear-gradient(135deg,#0284c7,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  body.day .kpi .label{color:#5b6b82}
+  body.day .vt-pill{background:rgba(37,99,235,.10);color:#1d4ed8}
+  body.day .vt-pill.wait{background:rgba(217,119,6,.12);color:#92400e}
+  body.day .vitrine .vt-go{color:#1d4ed8}
+  body.day .toc a{color:var(--c-body)}
+  body.day .toc a:hover,body.day .toc a.active{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+  body.day table{background:rgba(255,255,255,.65)}
+  body.day th{background:#e8eef7;color:#1e3a5f}
+  body.day td{color:#26364d}
+  body.day .sous-total{color:#b91c1c}
+  body.day .badge{background:rgba(5,150,105,.12);color:#065f46;border-color:rgba(5,150,105,.4)}
+  body.day .sub-ok{color:#047857} body.day .sub-info{color:#0369a1}
+  body.day .sub-warn{background:rgba(217,119,6,.14);color:#92400e}
+  body.day .warn-box{background:rgba(217,119,6,.10);color:#7c2d12}
+  body.day .warn-box strong,body.day .warn-box b{color:#92400e}
+  body.day .src.julien{background:rgba(37,99,235,.12);color:#1d4ed8}
+  body.day .src.soeur{background:rgba(217,119,6,.14);color:#92400e}
+  body.day .src.commun{background:rgba(5,150,105,.12);color:#065f46}
+  body.day .check input{background:#fff;border-color:rgba(15,23,42,.4)}
+  body.day tr.done td,body.day .fam-row.done td{color:#7d8ca3}
+  body.day .float-basket .fb-amount{color:#1d4ed8}
+  body.day .fam-all{color:#1d4ed8}
+  body.day .share-box .share-link{background:rgba(15,23,42,.05);color:#0f172a}
+  body.day [style*="color:#1d4ed8"]{color:#1d4ed8!important}
+  body.day input,body.day select,body.day textarea{color-scheme:light}
+}
+</style>
+
+
   </head>
   <body class="night">
     <script>
-      try { if (localStorage.getItem('courses-theme') === 'day') document.body.className = 'day'; } catch (e) {}
+      try { var _ct = localStorage.getItem('courses-theme'); if (_ct === 'day' || (!_ct && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) document.body.className = 'day'; } catch (e) {}
     </script>
 
     <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
@@ -942,11 +1016,11 @@
         });
         renderMerge();
       }
-      function setTheme(t) {
+      function setTheme(t, save) {
         document.body.classList.toggle("night", t === "night");
         document.body.classList.toggle("day", t === "day");
         document.getElementById("btn-theme").textContent = t === "day" ? "🌙" : "☀️";
-        try { localStorage.setItem("courses-theme", t); } catch (e) {}
+        if (save !== false) { try { localStorage.setItem("courses-theme", t); } catch (e) {} }
       }
       function toggleTheme() { setTheme(document.body.classList.contains("day") ? "night" : "day"); }
       document.addEventListener("pointermove", function (e) {
@@ -965,7 +1039,7 @@
         var saved = localStorage.getItem("courses-lang");
         switchLang(saved === "en" ? "en" : "fr");
       } catch (e) { switchLang("fr"); }
-      setTheme(document.body.classList.contains("day") ? "day" : "night");
+      setTheme(document.body.classList.contains("day") ? "day" : "night", false);
     </script>
   </body>
 </html>
